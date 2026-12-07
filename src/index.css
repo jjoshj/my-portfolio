@@ -33,7 +33,8 @@ align-items: center;
   color: white;
 }
 .welcome-section {
-  height: 15rem;
+  min-height: 15rem;
+  padding-bottom: 1rem;
   width: 100%;
   display: flex;
   font-size: 0.7rem;
@@ -42,52 +43,34 @@ align-items: center;
   background-color: white;
   color: black;
 }
+/* Typewriter lines. Each line grows (max-width) until its whole text shows.
+   white-space: nowrap keeps it on one line, so nothing is clipped. */
 .anim {
-  width: 0%;
-  height: 1.3rem;
-  margin-right: 0.125rem;
+  max-width: 0;
+  margin: 0.2em auto;
+  padding: 0 0.1em 0.12em;
+  line-height: 1.2;
+  font-size: min(2.6rem, 5vw);
   border-right: solid 2px white;
-  white-space: no-wrap;
+  white-space: nowrap;
   overflow: hidden;
-  word-break: break-all;
 }
-@media (min-width: 600px) {
-  .welcome-section {
-    font-size: 1.3rem;
-  }
-  .anim {
-    height: 2.3rem;
-  }
-}
-  @keyframes  text-animation {
- 
-    from {
-      width: 0%;
-    }
-    to {
-      width: 24rem;
-    }
-  }
 
 .anim-typewriter1 {
-  animation: text-animation 1.6s steps(28) 1.8s 1 normal forwards,
+  animation: text-animation 1.6s steps(23) 1.8s 1 normal forwards,
     cursor-animation 1000ms steps(40) 5 forwards;
 }
 
 .anim-typewriter2 {
-  animation: text-animation2 0.8s steps(12) 5.5s 1 normal both,
+  animation: text-animation2 0.8s steps(19) 5.5s 1 normal both,
     text-animation3 1ms linear 7.6s forwards,
     cursor-animation 1000ms steps(40) 5s 6 forwards,
-    text-animation4 1s steps(23) 8.5s 1 normal forwards;
+    text-animation4 1.2s steps(26) 8.5s 1 normal forwards;
 }
 
 .anim-oops {
   animation: selection 1ms linear 7.2s forwards, delete 1ms linear 7.6s forwards;
 }
-
-/* .anim-scroll-cue {
-  animation: scroll-cue 6s ease 11s infinite forwards;
-} */
 
 @keyframes intro {
   from {
@@ -98,40 +81,43 @@ align-items: center;
   }
 }
 
+/* "Hello, I'm Jerry Josh J" */
 @keyframes text-animation {
   from {
-    width: 0%;
+    max-width: 0;
   }
   to {
-    width: 20rem;
-
+    max-width: 13em;
   }
 }
 
+/* "I'm a Mathematician" */
 @keyframes text-animation2 {
   from {
-    width: 0%;
+    max-width: 0;
   }
   to {
-    width: 40%;
+    max-width: 8.95em;
   }
 }
 
+/* back to "I'm a " after Mathematician is deleted */
 @keyframes text-animation3 {
   from {
-    width: 40%;
+    max-width: 8.95em;
   }
   to {
-    width: 17%;
+    max-width: 2.25em;
   }
 }
 
+/* "I'm a .NET Full-Stack Developer" + icon */
 @keyframes text-animation4 {
   from {
-    width: 18%;
+    max-width: 2.25em;
   }
   to {
-    width: 106%;
+    max-width: 19em;
   }
 }
 
@@ -218,32 +204,115 @@ li {
   left: 0;
   align-items: center;
 }
+/* Menu button: fixed to the top-right corner, so it stays put while scrolling */
 .hamburger {
-  position: absolute;
-  right: 4rem;
-  top: 2rem;
-  height: 3rem;
-  width: 3rem;
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 3.2rem;
+  height: 3.2rem;
   z-index: 100;
-  
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 14px rgba(2, 54, 94, 0.18);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.hamburger:hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 18px rgba(190, 49, 68, 0.28);
+}
+.hamburger.open {
+  background: #ffe473;
+}
+.hamburger:focus-visible {
+  outline: 3px solid #be3144;
+  outline-offset: 3px;
 }
 
 .line {
-  width: 2rem;
-  height: 2rem;
-
-  border-bottom: 4px solid red;
-  position:absolute;
-  
-  margin-left: 4.5rem;
+  display: block;
+  width: 1.5rem;
+  height: 4px;
+  border-radius: 2px;
+  background: red;
 }
 
-.line:nth-child(2) {
-  margin-top: 10px;
+/* The menu links: centred over the slanted panels, fixed to the screen */
+nav ul.menu-list {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  z-index: 60;
+  pointer-events: none;
+}
+nav ul.menu-list.open {
+  pointer-events: auto;
+}
+nav ul.menu-list li {
+  height: auto;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+}
+.linknav {
+  color: #02365e;
+  transition: color 0.25s ease;
+}
+.linknav:hover {
+  color: #be3144;
+}
+.menu__item a:after {
+  margin: 0 auto;
 }
 
-.line:nth-child(3) {
-  margin-top: 20px;
+/* Download Resume inside the menu: the yellow + crimson resume button style */
+.menu__resume {
+  margin-top: 0.8rem;
+}
+.resume-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55em 1.3em;
+  font-size: 0.75em;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #be3144;
+  background: #ffe473;
+  border: 3px solid #be3144;
+  box-shadow: 4px 4px 0 #02365e;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.resume-link:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #02365e;
+  background: #be3144;
+  color: #ffffff;
+}
+.menu__resume a.resume-link:after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hamburger,
+  .resume-link {
+    transition: none;
+  }
 }
 
 .topSlice {
@@ -288,3 +357,97 @@ li {
 
 
 
+
+
+/* Headline + tagline under the typewriter intro */
+.intro-sub {
+  margin: 0.4rem 1rem 0;
+  font-size: 0.95rem;
+  color: #02365e;
+  opacity: 0;
+  animation: intro 1s ease 3s forwards;
+}
+.intro-location {
+  color: #be3144;
+  font-weight: bold;
+}
+@media (min-width: 600px) {
+  .intro-sub {
+    font-size: 1.05rem;
+  }
+}
+
+
+/* ".NET Full-Stack Developer" in the brand crimson, with a small code icon */
+.role {
+  color: #be3144;
+}
+.role-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2em;
+  height: 1.2em;
+  margin-left: 0.25em;
+  vertical-align: -0.2em;
+  overflow: visible;
+}
+.ai-bot {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: ai-bob 2.4s ease-in-out infinite;
+}
+.ai-bot * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ai-eye {
+  animation: ai-blink 3.2s ease-in-out infinite;
+}
+.ai-antenna {
+  animation: ai-pulse 1.2s ease-in-out infinite;
+}
+.ai-mouth {
+  animation: ai-talk 0.9s ease-in-out infinite;
+}
+.ai-spark {
+  animation: ai-twinkle 1.8s ease-in-out infinite;
+}
+
+@keyframes ai-bob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-6%) rotate(-6deg); }
+  75% { transform: translateY(-3%) rotate(6deg); }
+}
+@keyframes ai-blink {
+  0%, 44%, 52%, 100% { transform: scaleY(1); }
+  48% { transform: scaleY(0.1); }
+}
+@keyframes ai-pulse {
+  0%, 100% { transform: scale(1); fill: #be3144; }
+  50% { transform: scale(1.45); fill: #ff5a6e; }
+}
+@keyframes ai-talk {
+  0%, 100% { transform: scaleX(1) scaleY(1); }
+  50% { transform: scaleX(0.6) scaleY(1.8); }
+}
+@keyframes ai-twinkle {
+  0%, 100% { transform: scale(0.5) rotate(0); opacity: 0.4; }
+  50% { transform: scale(1.2) rotate(90deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-bot,
+  .ai-bot * {
+    animation: none;
+  }
+}
+
+/* Keep the slide-out menu above the page: the menu slices and links get
+   their own layers so text with fade-in animations can't show through. */
+gan {
+  z-index: 50;
+}
+nav ul {
+  z-index: 60;
+}

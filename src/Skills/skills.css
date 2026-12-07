@@ -80,3 +80,108 @@
   
 
   
+  /* Grouped skill list under the logos */
+  .skill-groups {
+    max-width: 60rem;
+    margin: 3rem auto 0;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    text-align: left;
+  }
+  .skill-group {
+    border-left: 4px solid #be3144;
+    background: #fffbea;
+    padding: 0.6rem 1rem;
+  }
+  .skill-group b {
+    color: #02365e;
+  }
+  .skill-group p {
+    margin: 0.3rem 0 0;
+  }
+  @media (min-width: 800px) {
+    .skill-groups {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Experience */
+  .experience {
+    padding: 2rem 1.5rem 4rem;
+    display: flex;
+    justify-content: center;
+  }
+  .experience-card {
+    max-width: 60rem;
+    text-align: left;
+    padding: 1.5rem 2rem;
+    border-top: 6px solid #ffe473;
+  }
+  .experience-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .experience-head h3 {
+    margin: 0;
+    color: #02365e;
+  }
+  .experience-date {
+    background: #ffe473;
+    border: 2px solid #be3144;
+    padding: 0.2rem 0.8rem;
+    font-weight: bold;
+  }
+  .experience-point {
+    position: relative;
+    padding-left: 1.4rem;
+    margin: 0.6rem 0;
+    line-height: 1.5;
+  }
+  .experience-point:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #be3144;
+  }
+
+  /* Project cards (same 18rem cards as before, with a title band instead of a screenshot) */
+  .project-card {
+    width: 18rem;
+    min-height: 26rem;
+    height: 100%;
+    text-align: center;
+  }
+  .project-card p {
+    padding: 0 1rem;
+  }
+  .project-banner {
+    height: 9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: #ffe473;
+    border-bottom: 4px solid #be3144;
+    color: #02365e;
+    font-weight: bold;
+    font-size: 1.25rem;
+  }
+
+  /* Say Hai */
+  .say-hai {
+    padding: 0 1.5rem 3rem;
+  }
+  .say-hai a {
+    color: #be3144;
+    font-weight: bold;
+  }

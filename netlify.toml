@@ -1,0 +1,9 @@
+# Netlify build settings for this Create React App 4 project.
+[build]
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  # react-scripts 4 (webpack 4) needs Node 18 with the legacy OpenSSL provider.
+  NODE_VERSION = "18"
+  NODE_OPTIONS = "--openssl-legacy-provider"

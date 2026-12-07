@@ -40,7 +40,7 @@ Link{
   
   padding-top: 1rem;
   text-align: center;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
 }
 
 @keyframes App-logo-spin {
