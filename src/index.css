@@ -213,9 +213,7 @@ li {
   height: 3.2rem;
   z-index: 100;
   border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 4px 14px rgba(2, 54, 94, 0.18);
+  background: transparent;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -223,14 +221,10 @@ li {
   justify-content: center;
   gap: 5px;
   padding: 0;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  transition: transform 0.25s ease;
 }
 .hamburger:hover {
-  transform: scale(1.06);
-  box-shadow: 0 6px 18px rgba(190, 49, 68, 0.28);
-}
-.hamburger.open {
-  background: #ffe473;
+  transform: scale(1.1);
 }
 .hamburger:focus-visible {
   outline: 3px solid #be3144;
